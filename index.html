@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évolution Piscine — Pisciniste Vallons de l'Erdre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Inter',sans-serif;font-weight:300;color:#1a2424;background:#fff;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{display:block;width:100%;object-fit:cover;}
+button{font-family:'Inter',sans-serif;cursor:pointer;border:none;background:none;}
+
+:root{
+  --teal:#00b4b4;
+  --teal-d:#008a8a;
+  --teal-xl:#e6f7f7;
+  --dark:#0f1c1c;
+  --ink:#1a2424;
+  --mid:#4a6060;
+  --muted:#8aabab;
+  --cream:#f5f8f7;
+  --white:#ffffff;
+  --border:#ddeaea;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Inter',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease);}
+.rv.in{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  transition:background .4s var(--ease),box-shadow .4s var(--ease);
+}
+#nav.solid{
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.nav-ring{
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.nav-ring svg{width:15px;height:15px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.nav-brand{font-family:var(--serif);font-size:18px;font-weight:400;color:#fff;white-space:nowrap;transition:color .4s;}
+#nav.solid .nav-brand{color:var(--ink);}
+.nav-sub{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;transition:color .4s;}
+#nav.solid .nav-sub{color:var(--muted);}
+.nav-menu{display:flex;align-items:center;gap:28px;}
+.nav-menu a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:400;color:rgba(255,255,255,.7);transition:color .3s;}
+.nav-menu a:hover,.nav-menu a:focus{color:var(--teal);}
+#nav.solid .nav-menu a{color:var(--mid);}
+#nav.solid .nav-menu a:hover{color:var(--teal);}
+.nav-btn{
+  background:var(--teal);color:#fff;
+  padding:10px 22px;border-radius:3px;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+  transition:background .3s,transform .2s;white-space:nowrap;flex-shrink:0;
+}
+.nav-btn:hover{background:var(--teal-d);transform:translateY(-1px);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  position:relative;
+  display:flex;align-items:center;
+  background:var(--dark);
+  overflow:hidden;
+}
+/* Fallback gradient toujours visible */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(0,40,40,.92) 0%,rgba(0,25,35,.7) 55%,rgba(0,40,50,.5) 100%),
+    url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=1920&q=90&fit=crop&auto=format') center/cover no-repeat;
+}
+/* Deuxième image fallback au cas où */
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1619301761534-3c5d5f96a575?w=1920&q=85&fit=crop&auto=format') center/cover no-repeat;
+  z-index:-1;
+}
+/* Vignette bas */
+.hero-bg::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:45%;
+  background:linear-gradient(to top,rgba(0,20,20,.85),transparent);
+}
+.hero-body{
+  position:relative;z-index:2;
+  padding:120px 48px 140px;
+  max-width:740px;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:32px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .9s var(--ease) .3s forwards;
+}
+.eye-line{width:32px;height:1px;background:var(--teal);}
+.eye-txt{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:400;}
+@keyframes fadeUp{to{opacity:1;transform:none;}}
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,6.5vw,82px);
+  font-weight:300;
+  color:#fff;
+  line-height:1.07;
+  margin-bottom:28px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 1s var(--ease) .45s forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--teal);}
+.hero-lead{
+  font-size:15px;color:rgba(255,255,255,.6);line-height:1.85;
+  max-width:460px;margin-bottom:44px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .9s var(--ease) .6s forwards;
+}
+.hero-ctas{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .8s var(--ease) .75s forwards;
+}
+.btn-main{
+  background:var(--teal);color:#fff;
+  padding:14px 36px;border-radius:3px;
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+  transition:background .3s,transform .25s;
+}
+.btn-main:hover{background:var(--teal-d);transform:translateY(-2px);}
+.btn-text{
+  display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.5);font-weight:400;
+  transition:color .3s;
+}
+.btn-text:hover{color:rgba(255,255,255,.85);}
+.btn-text-line{width:26px;height:1px;background:currentColor;transition:width .3s;}
+.btn-text:hover .btn-text-line{width:40px;}
+/* Stats hero bottom */
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid rgba(255,255,255,.08);
+  opacity:0;animation:fadeUp .8s var(--ease) 1s forwards;
+}
+.hstat{
+  padding:22px 40px;
+  border-right:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(6px);
+}
+.hstat:last-child{border-right:none;}
+.hstat-n{font-family:var(--serif);font-size:38px;font-weight:300;color:#fff;line-height:1;}
+.hstat-n sup{font-size:20px;color:var(--teal);}
+.hstat-l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:5px;}
+
+/* ── TRUST STRIP ── */
+#trust{
+  background:var(--dark);
+  padding:0 48px;
+  height:52px;
+  display:flex;align-items:center;
+  border-top:1px solid rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.trust-inner{
+  display:flex;align-items:center;gap:0;
+  width:100%;
+}
+.t-item{
+  display:flex;align-items:center;gap:10px;
+  padding:0 32px;border-right:1px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+  white-space:nowrap;
+}
+.t-item:first-child{padding-left:0;}
+.t-item:last-child{border-right:none;}
+.t-dot{width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.t-txt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:400;}
+
+/* ── SERVICES ── */
+#services{padding:110px 48px;background:var(--cream);}
+.s-header{margin-bottom:64px;}
+.s-tag{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.s-tag-line{width:24px;height:1px;background:var(--teal);}
+.s-tag-txt{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:500;}
+.s-title{font-family:var(--serif);font-size:clamp(32px,4vw,54px);font-weight:300;color:var(--ink);line-height:1.12;}
+.s-title em{font-style:italic;color:var(--teal);}
+.s-intro{font-size:15px;color:var(--mid);line-height:1.85;max-width:520px;margin-top:16px;}
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--border);
+}
+.svc{
+  background:#fff;
+  padding:52px 40px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.svc-accent{
+  position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--teal);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .45s var(--ease);
+}
+.svc:hover{background:#fafcfc;}
+.svc:hover .svc-accent{transform:scaleY(1);}
+.svc-num{
+  font-family:var(--serif);font-size:64px;font-weight:300;
+  color:var(--teal-xl);line-height:1;
+  margin-bottom:24px;
+  transition:color .35s;
+}
+.svc:hover .svc-num{color:rgba(0,180,180,.15);}
+.svc-ico{
+  width:50px;height:50px;
+  border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  transition:border-color .3s,background .3s;
+}
+.svc:hover .svc-ico{border-color:var(--teal);background:var(--teal-xl);}
+.svc-ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.svc-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.svc-name{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--ink);margin-bottom:16px;line-height:1.15;}
+.svc-desc{font-size:13.5px;color:var(--mid);line-height:1.9;}
+.svc-link{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:32px;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);font-weight:500;
+}
+.svc-link-line{width:18px;height:1px;background:var(--teal);transition:width .3s;}
+.svc:hover .svc-link-line{width:30px;}
+
+/* ── GALLERY ── */
+#gallery{padding:110px 48px;background:#fff;}
+.gal-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:52px;gap:24px;
+}
+.gal-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  grid-template-rows:290px 290px;
+  gap:4px;
+}
+.gal-item{
+  position:relative;overflow:hidden;
+  background:var(--cream);cursor:pointer;
+}
+.gal-item:first-child{grid-row:span 2;}
+.gal-img{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform .8s var(--ease);
+}
+.gal-item:hover .gal-img{transform:scale(1.07);}
+.gal-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,24,24,.88) 0%,transparent 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px;
+  opacity:0;transition:opacity .35s;
+}
+.gal-item:hover .gal-over{opacity:1;}
+.gal-type{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;}
+.gal-cap{font-family:var(--serif);font-size:19px;font-weight:300;color:#fff;line-height:1.25;}
+
+/* ── AVANT/APRÈS ── */
+#avap{
+  background:var(--dark);
+  padding:110px 48px;
+}
+#avap .s-title{color:#fff;}
+#avap .s-intro{color:rgba(255,255,255,.45);}
+.slider-outer{
+  margin-top:56px;
+  position:relative;height:500px;
+  overflow:hidden;border-radius:2px;
+  user-select:none;touch-action:pan-y;
+  cursor:col-resize;
+}
+.sl-after{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=85&fit=crop&auto=format') center/cover;
+}
+.sl-before{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop&auto=format') center/cover;
+  clip-path:inset(0 50% 0 0);
+}
+.sl-bar{
+  position:absolute;top:0;bottom:0;
+  left:50%;transform:translateX(-50%);
+  width:2px;background:#fff;z-index:10;
+  pointer-events:none;
+}
+.sl-knob{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 20px rgba(0,0,0,.35);
+  pointer-events:none;
+}
+.sl-knob svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;}
+.sl-lbl{
+  position:absolute;top:20px;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:#fff;background:rgba(0,0,0,.32);padding:5px 13px;
+  backdrop-filter:blur(4px);pointer-events:none;
+}
+.sl-lbl-b{left:20px;}.sl-lbl-a{right:20px;}
+
+/* ── PROCESS ── */
+#process{padding:110px 48px;background:var(--cream);}
+.proc-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border:1px solid var(--border);
+  margin-top:60px;
+}
+.proc-step{
+  padding:44px 36px;
+  border-right:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.proc-step:last-child{border-right:none;}
+.proc-step:hover{background:#fff;}
+.proc-n{
+  font-family:var(--serif);font-size:72px;font-weight:300;
+  color:var(--teal-xl);line-height:1;margin-bottom:20px;
+  transition:color .4s;
+}
+.proc-step:hover .proc-n{color:rgba(0,180,180,.2);}
+.proc-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);margin-bottom:12px;}
+.proc-desc{font-size:13px;color:var(--mid);line-height:1.85;}
+
+/* ── ZONE ── */
+#zone{display:grid;grid-template-columns:1fr 1fr;min-height:540px;}
+.zone-l{
+  padding:100px 56px;background:#fff;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.zone-rows{margin-top:40px;}
+.z-row{
+  display:flex;align-items:center;gap:18px;
+  padding:18px 0;border-bottom:1px solid var(--border);
+  transition:padding-left .3s;
+}
+.z-row:first-child{border-top:1px solid var(--border);}
+.z-row:hover{padding-left:6px;}
+.z-pip{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.z-pip.dim{background:var(--border);}
+.z-city{font-size:16px;color:var(--ink);font-weight:300;}
+.z-dist{font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:.5px;}
+.zone-r{
+  background:
+    radial-gradient(circle at 45% 50%,rgba(0,180,180,.1) 0%,transparent 65%),
+    var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:14px;
+  border-left:1px solid var(--border);
+  padding:40px;
+}
+.zone-r svg{width:200px;height:200px;opacity:.12;}
+
+/* ── AVIS ── */
+#avis{padding:110px 48px;background:#fff;}
+.avis-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:56px;flex-wrap:wrap;gap:24px;
+}
+.avis-score{display:flex;align-items:center;gap:16px;}
+.avis-big{font-family:var(--serif);font-size:64px;font-weight:300;color:var(--ink);line-height:1;}
+.avis-side{}
+.star-row{display:flex;gap:4px;}
+.star{width:15px;height:15px;fill:var(--teal);}
+.avis-count{font-size:12px;color:var(--muted);margin-top:5px;}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.avis-card{
+  background:var(--cream);
+  border-radius:2px;
+  padding:36px 32px;
+  border:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.avis-card:hover{background:#fff;border-color:var(--border);}
+.avis-stars{display:flex;gap:3px;margin-bottom:20px;}
+.avis-q{
+  font-family:var(--serif);font-size:18px;font-weight:300;
+  font-style:italic;color:var(--ink);line-height:1.65;
+  margin-bottom:24px;
+}
+.avis-auth{display:flex;align-items:center;gap:12px;}
+.avis-av{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--teal-xl);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:500;color:var(--teal);flex-shrink:0;
+}
+.avis-name{font-size:13px;font-weight:500;color:var(--ink);}
+.avis-loc{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ── CONTACT ── */
+#contact{display:grid;grid-template-columns:1fr 1fr;}
+.ctc-l{
+  padding:100px 56px;
+  background:var(--teal);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.ctc-l .s-title{color:#fff;}
+.ctc-l .s-title em{color:rgba(255,255,255,.55);}
+.ctc-tagline{font-size:15px;color:rgba(255,255,255,.65);line-height:1.85;max-width:380px;margin-top:18px;}
+.ctc-items{margin-top:52px;display:flex;flex-direction:column;gap:26px;}
+.ctc-item{display:flex;align-items:center;gap:16px;}
+.ctc-ico{
+  width:42px;height:42px;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.3);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.ctc-ico svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;}
+.ctc-val{font-size:15px;color:#fff;font-weight:300;}
+.ctc-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px;}
+.ctc-r{
+  padding:100px 56px;background:#fff;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.form-hed{font-family:var(--serif);font-size:30px;font-weight:300;color:var(--ink);margin-bottom:40px;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.f-field{
+  border-bottom:1px solid var(--border);
+  padding:16px 0;
+  transition:border-color .3s;
+}
+.f-row .f-field:first-child{border-right:1px solid var(--border);padding-right:24px;}
+.f-row .f-field:last-child{padding-left:24px;}
+.f-field:focus-within{border-color:var(--teal);}
+.f-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px;}
+.f-inp{
+  width:100%;background:none;border:none;outline:none;
+  font-size:15px;color:var(--ink);font-family:var(--sans);font-weight:300;
+}
+.f-inp::placeholder{color:#c8d8d8;}
+.f-sel{
+  width:100%;background:none;border:none;outline:none;
+  font-size:15px;color:#c8d8d8;font-family:var(--sans);font-weight:300;
+  -webkit-appearance:none;cursor:pointer;
+}
+.f-sel.ok{color:var(--ink);}
+.f-sel option{color:var(--ink);background:#fff;}
+.f-submit{margin-top:36px;}
+.btn-submit{
+  width:100%;background:var(--teal);color:#fff;
+  padding:16px;border-radius:3px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  transition:background .3s,transform .25s;
+}
+.btn-submit:hover{background:var(--teal-d);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);
+  padding:28px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.foot-brand{font-family:var(--serif);font-size:17px;color:#fff;}
+.foot-brand span{color:var(--teal);}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap;}
+.foot-links a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);transition:color .3s;}
+.foot-links a:hover{color:var(--teal);}
+.foot-copy{font-size:10px;color:rgba(255,255,255,.18);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  #nav{padding:0 32px;}
+  .hero-body{padding:120px 32px 140px;}
+  .hero-stats .hstat{padding:20px 28px;}
+  #services,#gallery,#avap,#process,#avis,#trust{padding-left:32px;padding-right:32px;}
+  #zone .zone-l,#contact .ctc-l,#contact .ctc-r{padding:80px 40px;}
+  .svc-grid,.proc-grid{grid-template-columns:1fr 1fr;}
+  .proc-step:nth-child(2){border-right:none;}
+  .proc-step:nth-child(3){border-top:1px solid var(--border);}
+}
+@media(max-width:900px){
+  .nav-menu{display:none;}
+  .gal-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:240px 240px 240px;
+  }
+  .gal-item:first-child{grid-row:span 1;}
+  #zone,#contact{grid-template-columns:1fr;}
+  .zone-r{min-height:280px;}
+  .ctc-l{padding:72px 32px;}
+  .ctc-r{padding:72px 32px;}
+  .avis-grid,.svc-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  #nav{padding:0 20px;height:60px;}
+  .nav-sub{display:none;}
+  .hero-body{padding:100px 20px 130px;}
+  .hero-h1{font-size:40px;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hstat{padding:18px 20px;}
+  #trust{padding:0 20px;height:auto;padding-top:14px;padding-bottom:14px;}
+  .trust-inner{flex-wrap:wrap;gap:12px;}
+  .t-item{padding:0;border-right:none;}
+  #services,#gallery,#avap,#process,#avis{padding:72px 20px;}
+  .svc-grid,.proc-grid,.avis-grid{grid-template-columns:1fr;}
+  .proc-step{border-right:none;border-bottom:1px solid var(--border);}
+  .gal-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .gal-item{height:240px;}
+  .gal-item:first-child{grid-row:span 1;}
+  footer{padding:24px 20px;}
+  .zone-l,.ctc-l,.ctc-r{padding:60px 20px;}
+  .f-row{grid-template-columns:1fr;}
+  .f-row .f-field:first-child{border-right:none;padding-right:0;}
+  .f-row .f-field:last-child{padding-left:0;}
+  .gal-header{flex-direction:column;align-items:flex-start;}
+  .avis-top{flex-direction:column;align-items:flex-start;}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.hero-eyebrow,.hero-h1,.hero-lead,.hero-ctas,.hero-stats{animation:none;opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-ring">
+      <svg viewBox="0 0 24 24"><path d="M2 18c2-4 5-7 10-7s8 3 10 7"/><circle cx="12" cy="8" r="3"/></svg>
+    </div>
+    <div>
+      <div class="nav-brand">Évolution Piscine</div>
+      <div class="nav-sub">Construction · Rénovation · Entretien</div>
+    </div>
+  </a>
+  <nav class="nav-menu">
+    <a href="#services">Services</a>
+    <a href="#gallery">Réalisations</a>
+    <a href="#process">Approche</a>
+    <a href="#zone">Zone</a>
+    <a href="#avis">Avis</a>
+  </nav>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Devis gratuit</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow">
+      <div class="eye-line"></div>
+      <span class="eye-txt">Pisciniste — Vallons de l'Erdre</span>
+    </div>
+    <h1 class="hero-h1">
+      Votre piscine,<br>
+      <em>taillée sur mesure</em><br>
+      pour votre jardin.
+    </h1>
+    <p class="hero-lead">Artisan pisciniste indépendant en Loire-Atlantique et Maine-et-Loire. Construction, rénovation et entretien pour particuliers, de Nantes à Angers.</p>
+    <div class="hero-ctas">
+      <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Demander un devis gratuit</button>
+      <button class="btn-text" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        <div class="btn-text-line"></div>
+        Voir les réalisations
+      </button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">15<sup>+</sup></div><div class="hstat-l">Années d'expérience</div></div>
+    <div class="hstat"><div class="hstat-n">200<sup>+</sup></div><div class="hstat-l">Piscines réalisées</div></div>
+    <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Départements couverts</div></div>
+    <div class="hstat"><div class="hstat-n">100<sup>%</sup></div><div class="hstat-l">Devis gratuit & sans engagement</div></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="t-item"><div class="t-dot"></div><span class="t-txt">Artisan qualifié RGE</span></div>
+    <div class="t-item"><div class="t-dot"></div><span class="t-txt">Garantie décennale</span></div>
+    <div class="t-item"><div class="t-dot"></div><span class="t-txt">Devis sous 48h</span></div>
+    <div class="t-item"><div class="t-dot"></div><span class="t-txt">Intervention sur site offerte</span></div>
+    <div class="t-item"><div class="t-dot"></div><span class="t-txt">Disponible 6j/7</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-header rv">
+    <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Expertise</span></div>
+    <h2 class="s-title">Tout ce dont votre piscine<br>a <em>besoin</em></h2>
+    <p class="s-intro">Construction neuve, rénovation complète ou entretien régulier — nous intervenons à chaque étape de la vie de votre piscine.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc rv d1">
+      <div class="svc-accent"></div>
+      <div class="svc-num">01</div>
+      <div class="svc-ico">
+        <svg viewBox="0 0 24 24"><rect x="2" y="11" width="20" height="10" rx="1"/><path d="M7 11V8a5 5 0 0110 0v3"/><line x1="2" y1="16" x2="22" y2="16"/></svg>
+      </div>
+      <div class="svc-lbl">Service</div>
+      <div class="svc-name">Construction</div>
+      <div class="svc-desc">Piscines coque polyester, béton projeté ou liner armé, entièrement sur mesure. Étude du terrain, dépôt de permis, terrassement, finitions et mise en eau. Livraison clé en main.</div>
+      <div class="svc-link"><div class="svc-link-line"></div>En savoir plus</div>
+    </div>
+    <div class="svc rv d2">
+      <div class="svc-accent"></div>
+      <div class="svc-num">02</div>
+      <div class="svc-ico">
+        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+      <div class="svc-lbl">Service</div>
+      <div class="svc-name">Rénovation</div>
+      <div class="svc-desc">Remplacement de liner, pose de carrelage, refonte de la filtration, pompes à chaleur, éclairage LED. Votre ancien bassin redevient une piscine neuve, sans tout reconstruire.</div>
+      <div class="svc-link"><div class="svc-link-line"></div>En savoir plus</div>
+    </div>
+    <div class="svc rv d3">
+      <div class="svc-accent"></div>
+      <div class="svc-num">03</div>
+      <div class="svc-ico">
+        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+      </div>
+      <div class="svc-lbl">Service</div>
+      <div class="svc-name">Entretien</div>
+      <div class="svc-desc">Hivernage, remise en route printanière, traitement de l'eau, nettoyage des parois. Contrats d'entretien annuels disponibles pour ne plus vous soucier de rien.</div>
+      <div class="svc-link"><div class="svc-link-line"></div>En savoir plus</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gal-header rv">
+    <div>
+      <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Réalisations</span></div>
+      <h2 class="s-title">Nos dernières <em>créations</em></h2>
+    </div>
+    <button class="btn-text" style="color:var(--mid)">
+      <div class="btn-text-line" style="background:var(--mid)"></div>
+      Toutes les réalisations
+    </button>
+  </div>
+  <div class="gal-grid rv">
+    <div class="gal-item">
+      <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=900&q=85&fit=crop&auto=format')"></div>
+      <div class="gal-over"><div class="gal-type">Construction · 2024</div><div class="gal-cap">Piscine à débordement — Saint-Mars-la-Jaille</div></div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=700&q=85&fit=crop&auto=format')"></div>
+      <div class="gal-over"><div class="gal-type">Construction · 2024</div><div class="gal-cap">Piscine miroir — Ancenis</div></div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=700&q=85&fit=crop&auto=format')"></div>
+      <div class="gal-over"><div class="gal-type">Rénovation · 2023</div><div class="gal-cap">Rénovation complète — Nantes Nord</div></div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1619301761534-3c5d5f96a575?w=700&q=85&fit=crop&auto=format')"></div>
+      <div class="gal-over"><div class="gal-type">Construction · 2023</div><div class="gal-cap">Piscine naturelle — Candé</div></div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-img" style="background-image:url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=700&q=85&fit=crop&auto=format')"></div>
+      <div class="gal-over"><div class="gal-type">Entretien · 2024</div><div class="gal-cap">Remise en route — Erdre</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS -->
+<section id="avap">
+  <div class="s-header rv">
+    <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Avant / Après</span></div>
+    <h2 class="s-title">La rénovation qui <em>transforme</em></h2>
+    <p class="s-intro">Faites glisser le curseur pour voir l'étendue de nos rénovations.</p>
+  </div>
+  <div class="slider-outer rv" id="sliderBox">
+    <div class="sl-after"></div>
+    <div class="sl-before" id="slBefore"></div>
+    <div class="sl-bar" id="slBar">
+      <div class="sl-knob">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 3 12 9 6"/><polyline points="15 18 21 12 15 6"/></svg>
+      </div>
+    </div>
+    <div class="sl-lbl sl-lbl-b">Avant</div>
+    <div class="sl-lbl sl-lbl-a">Après</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="s-header rv">
+    <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Notre approche</span></div>
+    <h2 class="s-title">De l'idée à la <em>mise en eau</em></h2>
+  </div>
+  <div class="proc-grid rv">
+    <div class="proc-step">
+      <div class="proc-n">01</div>
+      <div class="proc-title">Visite & étude</div>
+      <div class="proc-desc">On se déplace gratuitement pour évaluer votre terrain, comprendre vos envies et vous proposer les meilleures options techniques et esthétiques.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-n">02</div>
+      <div class="proc-title">Devis détaillé</div>
+      <div class="proc-desc">Un devis transparent, poste par poste, sans mauvaise surprise. On discute jusqu'à ce que le projet vous corresponde parfaitement.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-n">03</div>
+      <div class="proc-title">Réalisation</div>
+      <div class="proc-desc">Terrassement, installation, finitions — chaque étape est soignée, dans les délais convenus. Vous êtes informé à chaque avancée du chantier.</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-n">04</div>
+      <div class="proc-title">Livraison & suivi</div>
+      <div class="proc-desc">Mise en eau, formation à l'entretien. Et on reste disponibles après — c'est ça, travailler avec un artisan local qui tient à sa réputation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE -->
+<section id="zone">
+  <div class="zone-l rv">
+    <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Zone d'intervention</span></div>
+    <h2 class="s-title">De Nantes à <em>Angers</em></h2>
+    <p class="s-intro" style="margin-top:14px;">Basé à Vallons de l'Erdre, nous intervenons dans tout le nord de la Loire-Atlantique et l'ouest du Maine-et-Loire.</p>
+    <div class="zone-rows">
+      <div class="z-row"><div class="z-pip"></div><div class="z-city">Vallons de l'Erdre</div><div class="z-dist">Base principale</div></div>
+      <div class="z-row"><div class="z-pip dim"></div><div class="z-city">Nantes & agglomération</div><div class="z-dist">~40 km</div></div>
+      <div class="z-row"><div class="z-pip dim"></div><div class="z-city">Ancenis-Saint-Géréon</div><div class="z-dist">~20 km</div></div>
+      <div class="z-row"><div class="z-pip dim"></div><div class="z-city">Angers & alentours</div><div class="z-dist">~65 km</div></div>
+      <div class="z-row" style="border-bottom:none;"><div class="z-pip dim"></div><div class="z-city">Reste de la région</div><div class="z-dist">Sur devis</div></div>
+    </div>
+  </div>
+  <div class="zone-r">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="var(--teal)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="55" fill="none" stroke="var(--teal)" stroke-width=".5" stroke-dasharray="4 6"/>
+      <circle cx="100" cy="100" r="30" fill="none" stroke="var(--teal)" stroke-width=".5" stroke-dasharray="2 4"/>
+      <circle cx="100" cy="100" r="5" fill="var(--teal)"/>
+      <circle cx="62" cy="128" r="3" fill="var(--teal)" opacity=".5"/>
+      <circle cx="145" cy="115" r="3" fill="var(--teal)" opacity=".5"/>
+    </svg>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Google Maps à intégrer</div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="avis-top rv">
+    <div>
+      <div class="s-tag"><div class="s-tag-line"></div><span class="s-tag-txt">Avis clients</span></div>
+      <h2 class="s-title">Ce que disent<br>nos <em>clients</em></h2>
+    </div>
+    <div class="avis-score">
+      <div class="avis-big">4.9</div>
+      <div class="avis-side">
+        <div class="star-row">
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="avis-count">47 avis Google vérifiés</div>
+      </div>
+    </div>
+  </div>
+  <div class="avis-grid rv">
+    <div class="avis-card">
+      <div class="avis-stars">
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="avis-q">« Travail impeccable du début à la fin. Il a géré toutes les démarches, respecté les délais et le résultat dépasse nos espérances. »</div>
+      <div class="avis-auth"><div class="avis-av">ML</div><div><div class="avis-name">Marie-Laure B.</div><div class="avis-loc">Nantes, 44</div></div></div>
+    </div>
+    <div class="avis-card">
+      <div class="avis-stars">
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="avis-q">« Rénovation complète de notre ancienne piscine en béton. Nouveau liner, nouvelle pompe, LED. On a l'impression d'avoir une piscine neuve pour la moitié du prix. »</div>
+      <div class="avis-auth"><div class="avis-av">PD</div><div><div class="avis-name">Pierre D.</div><div class="avis-loc">Ancenis, 44</div></div></div>
+    </div>
+    <div class="avis-card">
+      <div class="avis-stars">
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="avis-q">« Artisan sérieux, ponctuel, à l'écoute. Il a su trouver des solutions pour notre terrain en pente. Entretien annuel depuis 3 ans, jamais de problème. »</div>
+      <div class="avis-auth"><div class="avis-av">SC</div><div><div class="avis-name">Sophie C.</div><div class="avis-loc">Candé, 49</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="ctc-l rv">
+    <div class="s-tag" style="margin-bottom:18px;">
+      <div class="s-tag-line" style="background:rgba(255,255,255,.5)"></div>
+      <span class="s-tag-txt" style="color:rgba(255,255,255,.65)">Contact</span>
+    </div>
+    <h2 class="s-title">Un projet ?<br><em>Parlons-en.</em></h2>
+    <p class="ctc-tagline">Déplacement sur site gratuit. Devis détaillé sous 48h. Réponse garantie.</p>
+    <div class="ctc-items">
+      <div class="ctc-item">
+        <div class="ctc-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.76 19.79 19.79 0 01.03 4.18 2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="ctc-val">06 XX XX XX XX</div><div class="ctc-lbl">Téléphone</div></div>
+      </div>
+      <div class="ctc-item">
+        <div class="ctc-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="ctc-val">contact@evolution-piscine.fr</div><div class="ctc-lbl">Email</div></div>
+      </div>
+      <div class="ctc-item">
+        <div class="ctc-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="ctc-val">Vallons de l'Erdre, 44</div><div class="ctc-lbl">Localisation</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ctc-r rv">
+    <div class="form-hed">Demander un devis gratuit</div>
+    <div class="f-row">
+      <div class="f-field"><label class="f-lbl" for="fn">Nom</label><input class="f-inp" id="fn" type="text" placeholder="Jean Dupont"></div>
+      <div class="f-field"><label class="f-lbl" for="ft">Téléphone</label><input class="f-inp" id="ft" type="tel" placeholder="06 XX XX XX XX"></div>
+    </div>
+    <div class="f-field" style="border-bottom:1px solid var(--border);padding:16px 0;"><label class="f-lbl" for="fe">Email</label><input class="f-inp" id="fe" type="email" placeholder="votre@email.fr"></div>
+    <div class="f-row">
+      <div class="f-field"><label class="f-lbl" for="fc">Commune</label><input class="f-inp" id="fc" type="text" placeholder="Votre ville"></div>
+      <div class="f-field"><label class="f-lbl" for="fty">Type de projet</label>
+        <select class="f-sel" id="fty" onchange="this.classList.add('ok')">
+          <option value="" disabled selected>Sélectionner…</option>
+          <option>Construction neuve</option><option>Rénovation</option><option>Entretien / hivernage</option><option>Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="f-field" style="border-bottom:1px solid var(--border);padding:16px 0;"><label class="f-lbl" for="fm">Message</label><input class="f-inp" id="fm" type="text" placeholder="Décrivez brièvement votre projet…"></div>
+    <div class="f-submit"><button class="btn-submit">Envoyer ma demande</button></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">Évolution <span>Piscine</span></div>
+  <div class="foot-links">
+    <a href="#services">Services</a><a href="#gallery">Réalisations</a>
+    <a href="#process">Approche</a><a href="#zone">Zone</a><a href="#contact">Contact</a>
+  </div>
+  <div class="foot-copy">© 2025 — Vallons de l'Erdre, Loire-Atlantique</div>
+</footer>
+
+<script>
+/* ── Nav solid on scroll ── */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>80);
+addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ── Scroll reveal ── */
+const rvEls=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:0.1});
+rvEls.forEach(el=>obs.observe(el));
+
+/* ── Before/After Slider ── */
+const box=document.getElementById('sliderBox');
+const bef=document.getElementById('slBefore');
+const bar=document.getElementById('slBar');
+let drag=false;
+const move=x=>{
+  const r=box.getBoundingClientRect();
+  const p=Math.min(Math.max((x-r.left)/r.width,0.02),0.98);
+  bef.style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;
+  bar.style.left=(p*100)+'%';
+};
+box.addEventListener('mousedown',e=>{drag=true;move(e.clientX);});
+addEventListener('mouseup',()=>drag=false);
+addEventListener('mousemove',e=>{if(drag)move(e.clientX);});
+box.addEventListener('touchstart',e=>{drag=true;move(e.touches[0].clientX);},{passive:true});
+addEventListener('touchend',()=>drag=false);
+addEventListener('touchmove',e=>{if(drag)move(e.touches[0].clientX);},{passive:true});
+</script>
+</body>
+</html>
